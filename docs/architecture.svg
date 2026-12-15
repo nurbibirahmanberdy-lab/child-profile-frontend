@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1100" height="760" fill="#fff"/>
+<rect x="40" y="20" width="780" height="85" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="430.0" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">app  (composition root)</text>
+<text x="430.0" y="62" text-anchor="middle" font-size="12" fill="#334155">router (lazy routes, RequireAuth)  ·  store (rootReducer + thunk extraArgument)</text>
+<text x="430.0" y="79" text-anchor="middle" font-size="12" fill="#334155">services (dependency container)  ·  listeners (cross-feature events)</text>
+<rect x="40" y="170" width="780" height="205" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="430" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">features: independent modules (no imports between them)</text>
+<rect x="56" y="205" width="140" height="100" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="126.0" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">auth</text>
+<text x="126.0" y="247" text-anchor="middle" font-size="12" fill="#334155">slice + thunks</text>
+<text x="126.0" y="264" text-anchor="middle" font-size="12" fill="#334155">port: AuthApi</text>
+<text x="126.0" y="281" text-anchor="middle" font-size="12" fill="#334155">Container → Presenter</text>
+<rect x="208" y="205" width="140" height="100" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="278.0" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">assessments</text>
+<text x="278.0" y="247" text-anchor="middle" font-size="12" fill="#334155">slice + thunks</text>
+<text x="278.0" y="264" text-anchor="middle" font-size="12" fill="#334155">port: AssessmentsApi</text>
+<text x="278.0" y="281" text-anchor="middle" font-size="12" fill="#334155">Container → Presenter</text>
+<rect x="360" y="205" width="140" height="100" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="430.0" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">dashboard</text>
+<text x="430.0" y="247" text-anchor="middle" font-size="12" fill="#334155">slice + thunks</text>
+<text x="430.0" y="264" text-anchor="middle" font-size="12" fill="#334155">port: AnalyticsApi</text>
+<text x="430.0" y="281" text-anchor="middle" font-size="12" fill="#334155">Container → Presenter</text>
+<rect x="512" y="205" width="140" height="100" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="582.0" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">notifications</text>
+<text x="582.0" y="247" text-anchor="middle" font-size="12" fill="#334155">slice</text>
+<text x="582.0" y="264" text-anchor="middle" font-size="12" fill="#334155">no external port</text>
+<text x="582.0" y="281" text-anchor="middle" font-size="12" fill="#334155">Container → Presenter</text>
+<rect x="664" y="205" width="140" height="100" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="734.0" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">settings</text>
+<text x="734.0" y="247" text-anchor="middle" font-size="12" fill="#334155">slice</text>
+<text x="734.0" y="264" text-anchor="middle" font-size="12" fill="#334155">no external port</text>
+<text x="734.0" y="281" text-anchor="middle" font-size="12" fill="#334155">Container → Presenter</text>
+<text x="430" y="335" text-anchor="middle" font-size="12" fill="#065f46">each feature: model/  api/ (port)  ui/ (containers, presenters)  index.ts (state API)  ui.ts (UI API)</text>
+<text x="430" y="355" text-anchor="middle" font-size="12" fill="#065f46">cross-feature communication only through Redux events handled in app/listeners.ts</text>
+<rect x="850" y="170" width="210" height="205" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+<text x="955.0" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">infrastructure</text>
+<text x="955.0" y="212" text-anchor="middle" font-size="12" fill="#334155">mock backend</text>
+<text x="955.0" y="229" text-anchor="middle" font-size="12" fill="#334155">adapters implement</text>
+<text x="955.0" y="246" text-anchor="middle" font-size="12" fill="#334155">the feature ports</text>
+<text x="955.0" y="263" text-anchor="middle" font-size="12" fill="#334155">latency + failure</text>
+<text x="955.0" y="280" text-anchor="middle" font-size="12" fill="#334155">injection (503)</text>
+<rect x="40" y="425" width="1020" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="550.0" y="447" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">shared  (feature-agnostic)</text>
+<text x="550.0" y="467" text-anchor="middle" font-size="12" fill="#334155">UI kit  ·  SVG charts  ·  typed hooks  ·  AsyncStatus + StatusView  ·  format helpers</text>
+<rect x="40" y="545" width="1020" height="60" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="550.0" y="567" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">core</text>
+<text x="550.0" y="587" text-anchor="middle" font-size="12" fill="#334155">ApiError  ·  StorageService (browser / memory)</text>
+<line x1="430" y1="105" x2="430" y2="168" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="438.0" y="140.5" font-size="11" fill="#475569">reducers, lazy routes, DI, events</text>
+<line x1="820" y1="62" x2="955" y2="168" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="895.5" y="119.0" font-size="11" fill="#475569">creates adapters</text>
+<line x1="850" y1="270" x2="822" y2="270" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="835" y="262" text-anchor="middle" font-size="10" fill="#b45309">implements</text>
+<line x1="430" y1="375" x2="430" y2="423" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="438.0" y="403.0" font-size="11" fill="#475569">depend on</text>
+<line x1="550" y1="495" x2="550" y2="543" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="630" width="1020" height="100" rx="8" fill="#fefce8" stroke="#a16207"/>
+<text x="56" y="658" font-size="13" fill="#422006">Dependency rule (enforced by ESLint no-restricted-imports): app → features, infrastructure → shared → core.</text>
+<text x="56" y="680" font-size="13" fill="#422006">Features never import other features, the app layer or infrastructure.</text>
+<text x="56" y="702" font-size="13" fill="#422006">Data flow: UI event → Container dispatches thunk → port (API) → reducer updates slice → selector → Presenter re-renders.</text>
+<text x="56" y="724" font-size="13" fill="#422006">Ports are declared by features; adapters live in infrastructure; the app layer wires them (dependency inversion).</text>
+</svg>
