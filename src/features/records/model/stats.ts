@@ -39,8 +39,22 @@ export function computeStats(rows: ChildRecord[]): RecordStats {
   };
 }
 
-/** Percentile of a value inside the current view: the share of rows with an index <= value. */
-export function percentileRank(rows: ChildRecord[], value: number): number {
-  if (rows.length === 0) return 0;
-  return (rows.filter((r) => r.fusedIndex <= value).length / rows.length) * 100;
+/**
+ * Percentile of each row inside the current view: the share of rows with an index <= its own.
+ * Sorting once and binary-searching is O(n log n); the baseline filtered the whole array per row (O(n^2)).
+ */
+export function percentileMap(rows: ChildRecord[]): Map<string, number> {
+  const n = rows.length;
+  const sorted = rows.map((r) => r.fusedIndex).sort((a, b) => a - b);
+  const upperBound = (value: number) => {
+    let lo = 0;
+    let hi = n;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (sorted[mid] <= value) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+  return new Map(rows.map((r) => [r.id, (upperBound(r.fusedIndex) / n) * 100]));
 }

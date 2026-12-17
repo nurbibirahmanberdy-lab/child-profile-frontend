@@ -1,0 +1,11 @@
+{
+  "name": "perf-harness",
+  "private": true,
+  "type": "module",
+  "description": "Measurement harness for Assignment 2 (separate from the app so it never ends up in the bundle)",
+  "dependencies": {
+    "chrome-launcher": "^1.2.0",
+    "lighthouse": "^13.0.0",
+    "playwright-core": "^1.50.0"
+  }
+}

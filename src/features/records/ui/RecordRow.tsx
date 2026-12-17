@@ -1,5 +1,5 @@
-import { formatDate } from '@/shared/lib';
-import { countRender } from '@/shared/lib';
+import { memo } from 'react';
+import { countRender, formatDate } from '@/shared/lib';
 import { Badge } from '@/shared/ui';
 import { DOMAIN_KEYS, type ChildRecord } from '../model/types';
 
@@ -7,17 +7,17 @@ interface RecordRowProps {
   record: ChildRecord;
   selected: boolean;
   percentile: number;
-  onToggle: () => void;
+  onToggle: (id: string) => void;
 }
 
 const TONE = { low: 'success', medium: 'warning', high: 'danger' } as const;
 
-export function RecordRow({ record, selected, percentile, onToggle }: RecordRowProps) {
+export const RecordRow = memo(function RecordRow({ record, selected, percentile, onToggle }: RecordRowProps) {
   countRender('row');
   return (
     <tr aria-selected={selected} className={selected ? 'is-selected' : undefined}>
       <td>
-        <input type="checkbox" checked={selected} onChange={onToggle} aria-label={`Select ${record.childCode}`} />
+        <input type="checkbox" checked={selected} onChange={() => onToggle(record.id)} aria-label={`Select ${record.childCode}`} />
       </td>
       <td>{record.childCode}</td>
       <td>{record.site}</td>
@@ -37,4 +37,4 @@ export function RecordRow({ record, selected, percentile, onToggle }: RecordRowP
       <td>{formatDate(record.lastAssessment)}</td>
     </tr>
   );
-}
+});

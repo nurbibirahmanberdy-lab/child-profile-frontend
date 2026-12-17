@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { useAppSelector, useLoadOnMount } from '@/shared/hooks';
 import { countRender } from '@/shared/lib';
 import { Card, StatusView } from '@/shared/ui';
 import { fetchRecords, type RecordsState } from '../model/recordsSlice';
 import { selectRecords, selectRecordsError, selectRecordsStatus } from '../model/selectors';
-import { computeStats, filterRecords, percentileRank, sortRecords } from '../model/stats';
+import { computeStats, filterRecords, percentileMap, sortRecords } from '../model/stats';
 import type { ChildRecord, SortKey, SortState } from '../model/types';
 import { RecordRow } from './RecordRow';
 import { ScoreHistogram } from './ScoreHistogram';
@@ -38,16 +38,22 @@ export function RecordsPage() {
   const [sort, setSort] = useState<SortState>({ key: 'fusedIndex', dir: 'desc' });
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  // Everything below is recomputed on every render, including selection changes.
-  const rows = sortRecords(filterRecords(items, query, risk), sort);
-  const stats = computeStats(rows);
+  // The search box stays responsive: the heavy list work follows a deferred copy of the query.
+  const deferredQuery = useDeferredValue(query);
+  // Recomputed only when its inputs change, not on selection changes.
+  const rows = useMemo(() => sortRecords(filterRecords(items, deferredQuery, risk), sort), [items, deferredQuery, risk, sort]);
+  const stats = useMemo(() => computeStats(rows), [rows]);
+  const percentiles = useMemo(() => percentileMap(rows), [rows]);
 
-  const toggle = (id: string) => {
-    const next = new Set(selected);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    setSelected(next);
-  };
+  // Stable identity (functional update) so memoised rows are not re-rendered by the parent.
+  const toggle = useCallback((id: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
   const changeSort = (key: SortKey) => setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'desc' }));
 
   return (
@@ -89,7 +95,7 @@ export function RecordsPage() {
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <RecordRow key={r.id} record={r} selected={selected.has(r.id)} percentile={percentileRank(rows, r.fusedIndex)} onToggle={() => toggle(r.id)} />
+                  <RecordRow key={r.id} record={r} selected={selected.has(r.id)} percentile={percentiles.get(r.id) ?? 0} onToggle={toggle} />
                 ))}
               </tbody>
             </table>

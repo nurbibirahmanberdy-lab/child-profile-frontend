@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { countRender } from '@/shared/lib';
 
@@ -5,7 +6,7 @@ interface ScoreHistogramProps {
   data: { label: string; value: number }[];
 }
 
-export function ScoreHistogram({ data }: ScoreHistogramProps) {
+export const ScoreHistogram = memo(function ScoreHistogram({ data }: ScoreHistogramProps) {
   countRender('chart');
   return (
     <div className="histogram" role="img" aria-label="Histogram of the fused developmental index">
@@ -20,4 +21,4 @@ export function ScoreHistogram({ data }: ScoreHistogramProps) {
       </ResponsiveContainer>
     </div>
   );
-}
+});
