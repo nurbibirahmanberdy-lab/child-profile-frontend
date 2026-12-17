@@ -98,14 +98,6 @@ Cross-feature behaviour (case created or reviewed → notification + dashboard r
 - **Predictable updates**: pessimistic mutations with per-item `pendingIds`, entity adapters, memoised selectors.
 - **Code splitting**: pages are `React.lazy` routes.
 
-## Demo script (3 minutes)
-
-1. Sign in with the demo account (try a wrong password to see the error state).
-2. Dashboard: KPIs and three SVG charts load from the mock API.
-3. Child cases: add a case (code, cohort, age, modalities), move a card along the pipeline, filter and search.
-4. Return to Dashboard: numbers changed (profile, flagged cases); Notifications: events were recorded (cross-feature communication).
-5. Settings: switch to dark theme; enable "Simulate server errors", reload Child cases and press Retry.
-6. Sign out: user data is cleared, settings stay.
 
 ## Tests
 
