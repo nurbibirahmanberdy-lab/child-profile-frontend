@@ -6,7 +6,7 @@ import zlib from 'node:zlib';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 
-export function startServer(dir) {
+export function startServer(dir, { noStore = false } = {}) {
   const cache = new Map();
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://x');
@@ -18,7 +18,7 @@ export function startServer(dir) {
       cache.set(file, { raw, gz: ['.js', '.css', '.html', '.svg', '.json'].includes(ext) ? zlib.gzipSync(raw, { level: 6 }) : null });
     }
     const { raw, gz } = cache.get(file);
-    const headers = { 'content-type': TYPES[ext] ?? 'application/octet-stream', 'cache-control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable' };
+    const headers = noStore ? { 'content-type': TYPES[ext] ?? 'application/octet-stream', 'cache-control': 'no-store' } : { 'content-type': TYPES[ext] ?? 'application/octet-stream', 'cache-control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable' };
     if (gz && /gzip/.test(req.headers['accept-encoding'] ?? '')) {
       res.writeHead(200, { ...headers, 'content-encoding': 'gzip', 'content-length': gz.length });
       res.end(gz);

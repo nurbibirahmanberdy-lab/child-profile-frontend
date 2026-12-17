@@ -10,7 +10,10 @@ import type { ChildRecord, SortKey, SortState } from '../model/types';
 import { RecordRow } from './RecordRow';
 
 // The charting library is only needed once this card is shown, so it is a separate on-demand chunk.
-const ScoreHistogram = lazy(() => import('./ScoreHistogram').then((m) => ({ default: m.ScoreHistogram })));
+// The import starts as soon as this route chunk is evaluated, so it downloads in parallel with the data request
+// instead of after the first render (avoids a request waterfall).
+const histogramChunk = import('./ScoreHistogram');
+const ScoreHistogram = lazy(() => histogramChunk.then((m) => ({ default: m.ScoreHistogram })));
 
 type State = { records: RecordsState };
 
@@ -98,7 +101,7 @@ export function RecordsPage() {
           <Card title="High risk"><p className="stat-value">{(stats.highRiskShare * 100).toFixed(1)}%</p></Card>
         </div>
         <Card title="Distribution of the fused index">
-          <Suspense fallback={<div className="histogram"><Spinner /></div>}>
+          <Suspense fallback={<div className="histogram histogram-placeholder"><Spinner /></div>}>
             <ScoreHistogram data={stats.histogram} />
           </Suspense>
         </Card>

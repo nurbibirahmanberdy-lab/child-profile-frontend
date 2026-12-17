@@ -99,3 +99,7 @@ input, select { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--
 .vhead { height: 40px; font-weight: 600; background: var(--surface); border-bottom: 1px solid var(--border); }
 .vrow { border-bottom: 1px solid var(--border); white-space: nowrap; box-sizing: border-box; }
 .vrow.is-selected { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
+
+/* Reserve the chart's space while its chunk loads, so the table below does not jump (CLS). */
+.histogram-placeholder, .histogram { min-height: 200px; }
+.histogram-placeholder { display: grid; place-items: center; }
