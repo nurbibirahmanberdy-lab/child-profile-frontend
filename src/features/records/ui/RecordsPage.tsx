@@ -1,14 +1,16 @@
-import { useCallback, useDeferredValue, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { List, type RowComponentProps } from 'react-window';
 import { useAppSelector, useLoadOnMount } from '@/shared/hooks';
 import { countRender } from '@/shared/lib';
-import { Card, StatusView } from '@/shared/ui';
+import { Card, Spinner, StatusView } from '@/shared/ui';
 import { fetchRecords, type RecordsState } from '../model/recordsSlice';
 import { selectRecords, selectRecordsError, selectRecordsStatus } from '../model/selectors';
 import { computeStats, filterRecords, percentileMap, sortRecords } from '../model/stats';
 import type { ChildRecord, SortKey, SortState } from '../model/types';
 import { RecordRow } from './RecordRow';
-import { ScoreHistogram } from './ScoreHistogram';
+
+// The charting library is only needed once this card is shown, so it is a separate on-demand chunk.
+const ScoreHistogram = lazy(() => import('./ScoreHistogram').then((m) => ({ default: m.ScoreHistogram })));
 
 type State = { records: RecordsState };
 
@@ -96,7 +98,9 @@ export function RecordsPage() {
           <Card title="High risk"><p className="stat-value">{(stats.highRiskShare * 100).toFixed(1)}%</p></Card>
         </div>
         <Card title="Distribution of the fused index">
-          <ScoreHistogram data={stats.histogram} />
+          <Suspense fallback={<div className="histogram"><Spinner /></div>}>
+            <ScoreHistogram data={stats.histogram} />
+          </Suspense>
         </Card>
         <Card title="Records">
           <div className="vgrid" role="table" aria-label="Assessment records" aria-rowcount={rows.length + 1}>

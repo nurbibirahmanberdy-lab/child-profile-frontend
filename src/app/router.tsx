@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { createBrowserRouter, Navigate, useLocation } from 'react-router-dom';
 import { selectIsAuthenticated } from '@/features/auth';
 import { useAppSelector } from '@/shared/hooks';
@@ -7,14 +7,14 @@ import { AppLayout } from './AppLayout';
 import { RequireAuth } from './RequireAuth';
 import type { RootState } from './rootReducer';
 
-// BASELINE (Assignment 2): every page is imported eagerly, so all code and all libraries
-// (including the charting library) are shipped in the single initial bundle.
-import { LoginPage, ProfilePage } from '@/features/auth/ui';
-import { DashboardPage } from '@/features/dashboard/ui';
-import { AssessmentsPage } from '@/features/assessments/ui';
-import { NotificationsPage } from '@/features/notifications/ui';
-import { SettingsPage } from '@/features/settings/ui';
-import { RecordsPage } from '@/features/records/ui';
+// Every feature page is a separate chunk loaded on demand (code splitting).
+const LoginPage = lazy(() => import('@/features/auth/ui').then((m) => ({ default: m.LoginPage })));
+const ProfilePage = lazy(() => import('@/features/auth/ui').then((m) => ({ default: m.ProfilePage })));
+const DashboardPage = lazy(() => import('@/features/dashboard/ui').then((m) => ({ default: m.DashboardPage })));
+const AssessmentsPage = lazy(() => import('@/features/assessments/ui').then((m) => ({ default: m.AssessmentsPage })));
+const NotificationsPage = lazy(() => import('@/features/notifications/ui').then((m) => ({ default: m.NotificationsPage })));
+const SettingsPage = lazy(() => import('@/features/settings/ui').then((m) => ({ default: m.SettingsPage })));
+const RecordsPage = lazy(() => import('@/features/records/ui').then((m) => ({ default: m.RecordsPage })));
 
 /** Anonymous users see the login page; signed-in users go back where they came from. */
 function LoginRoute() {
