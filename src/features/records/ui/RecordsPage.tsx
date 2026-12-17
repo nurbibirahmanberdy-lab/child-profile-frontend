@@ -1,4 +1,5 @@
 import { useCallback, useDeferredValue, useMemo, useState } from 'react';
+import { List, type RowComponentProps } from 'react-window';
 import { useAppSelector, useLoadOnMount } from '@/shared/hooks';
 import { countRender } from '@/shared/lib';
 import { Card, StatusView } from '@/shared/ui';
@@ -10,6 +11,21 @@ import { RecordRow } from './RecordRow';
 import { ScoreHistogram } from './ScoreHistogram';
 
 type State = { records: RecordsState };
+
+const ROW_HEIGHT = 40;
+const LIST_HEIGHT = 520;
+
+interface VirtualRowProps {
+  rows: ChildRecord[];
+  percentiles: Map<string, number>;
+  selected: Set<string>;
+  onToggle: (id: string) => void;
+}
+
+function VirtualRow({ index, style, rows, percentiles, selected, onToggle }: RowComponentProps<VirtualRowProps>) {
+  const record = rows[index];
+  return <RecordRow record={record} rowIndex={index} selected={selected.has(record.id)} percentile={percentiles.get(record.id) ?? 0} onToggle={onToggle} style={style} />;
+}
 
 const COLUMNS: { key: SortKey | null; label: string }[] = [
   { key: null, label: '' },
@@ -54,6 +70,7 @@ export function RecordsPage() {
       return next;
     });
   }, []);
+  const rowProps = useMemo(() => ({ rows, percentiles, selected, onToggle: toggle }), [rows, percentiles, selected, toggle]);
   const changeSort = (key: SortKey) => setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'desc' }));
 
   return (
@@ -82,23 +99,15 @@ export function RecordsPage() {
           <ScoreHistogram data={stats.histogram} />
         </Card>
         <Card title="Records">
-          <div className="table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  {COLUMNS.map((c, i) => (
-                    <th key={i} scope="col">
-                      {c.key ? <button className="th-btn" onClick={() => changeSort(c.key!)}>{c.label}</button> : c.label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <RecordRow key={r.id} record={r} selected={selected.has(r.id)} percentile={percentiles.get(r.id) ?? 0} onToggle={toggle} />
-                ))}
-              </tbody>
-            </table>
+          <div className="vgrid" role="table" aria-label="Assessment records" aria-rowcount={rows.length + 1}>
+            <div role="row" className="vhead">
+              {COLUMNS.map((c, i) => (
+                <div key={i} role="columnheader">
+                  {c.key ? <button className="th-btn" onClick={() => changeSort(c.key!)}>{c.label}</button> : c.label}
+                </div>
+              ))}
+            </div>
+            <List rowComponent={VirtualRow} rowCount={rows.length} rowHeight={ROW_HEIGHT} rowProps={rowProps} overscanCount={6} defaultHeight={LIST_HEIGHT} style={{ height: LIST_HEIGHT }} />
           </div>
         </Card>
       </StatusView>
