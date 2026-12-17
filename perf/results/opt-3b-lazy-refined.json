@@ -1,0 +1,558 @@
+{
+ "label": "opt-3b-lazy-refined",
+ "runs": 7,
+ "cpuThrottle": 4,
+ "network": {
+  "offline": false,
+  "latency": 100,
+  "downloadThroughput": 524288,
+  "uploadThroughput": 131072
+ },
+ "summary": {
+  "login.loadMs": {
+   "median": 1101,
+   "min": 1072,
+   "max": 1147,
+   "n": 7
+  },
+  "login.jsKB": {
+   "median": 123.2919921875,
+   "min": 123.2919921875,
+   "max": 123.2919921875,
+   "n": 7
+  },
+  "login.requests": {
+   "median": 14,
+   "min": 14,
+   "max": 14,
+   "n": 7
+  },
+  "login.fcp": {
+   "median": 1044,
+   "min": 1008,
+   "max": 1072,
+   "n": 7
+  },
+  "login.lcp": {
+   "median": 1044,
+   "min": 1008,
+   "max": 1072,
+   "n": 7
+  },
+  "login.tbt": {
+   "median": 78,
+   "min": 69,
+   "max": 91,
+   "n": 7
+  },
+  "navigate.toChartMs": {
+   "median": 911.5,
+   "min": 892.7999999998137,
+   "max": 973.6999999997206,
+   "n": 7
+  },
+  "navigate.toTableMs": {
+   "median": 417.29999999981374,
+   "min": 398.10000000009313,
+   "max": 454.10000000009313,
+   "n": 7
+  },
+  "navigate.tbt": {
+   "median": 97,
+   "min": 72,
+   "max": 128,
+   "n": 7
+  },
+  "navigate.jsKB": {
+   "median": 112.83203125,
+   "min": 112.83203125,
+   "max": 112.83203125,
+   "n": 7
+  },
+  "navigate.renders.page": {
+   "median": 3,
+   "min": 3,
+   "max": 3,
+   "n": 7
+  },
+  "navigate.renders.row": {
+   "median": 19,
+   "min": 19,
+   "max": 19,
+   "n": 7
+  },
+  "memory.heapMB": {
+   "median": 9.204364776611328,
+   "min": 9.152992248535156,
+   "max": 9.507061004638672,
+   "n": 7
+  },
+  "memory.domNodes": {
+   "median": 599,
+   "min": 592,
+   "max": 599,
+   "n": 7
+  },
+  "typing.settleMs": {
+   "median": 64.79999999981374,
+   "min": 49.90000000037253,
+   "max": 103.8000000002794,
+   "n": 7
+  },
+  "typing.worstEventMs": {
+   "median": 24,
+   "min": 24,
+   "max": 32,
+   "n": 7
+  },
+  "typing.tbt": {
+   "median": 0,
+   "min": 0,
+   "max": 6,
+   "n": 7
+  },
+  "typing.renders.page": {
+   "median": 10,
+   "min": 10,
+   "max": 10,
+   "n": 7
+  },
+  "typing.renders.chart": {
+   "median": 5,
+   "min": 5,
+   "max": 5,
+   "n": 7
+  },
+  "typing.renders.row": {
+   "median": 38,
+   "min": 38,
+   "max": 38,
+   "n": 7
+  },
+  "select.medianMs": {
+   "median": 24,
+   "min": 24,
+   "max": 24,
+   "n": 7
+  },
+  "select.count": {
+   "median": 5,
+   "min": 5,
+   "max": 5,
+   "n": 7
+  },
+  "select.rowRendersPerClick": {
+   "median": 1,
+   "min": 1,
+   "max": 1,
+   "n": 7
+  },
+  "sort.settleMs": {
+   "median": 110.39999999990687,
+   "min": 88.1999999997206,
+   "max": 161.10000000009313,
+   "n": 7
+  },
+  "sort.rowRenders": {
+   "median": 19,
+   "min": 19,
+   "max": 19,
+   "n": 7
+  },
+  "deepLink.toTableMs": {
+   "median": 1258,
+   "min": 1244,
+   "max": 1310,
+   "n": 7
+  },
+  "deepLink.jsKB": {
+   "median": 235.015625,
+   "min": 235.015625,
+   "max": 235.015625,
+   "n": 7
+  },
+  "deepLink.requests": {
+   "median": 16,
+   "min": 16,
+   "max": 16,
+   "n": 7
+  },
+  "deepLink.fcp": {
+   "median": 756,
+   "min": 736,
+   "max": 776,
+   "n": 7
+  },
+  "deepLink.lcp": {
+   "median": 756,
+   "min": 736,
+   "max": 1268,
+   "n": 7
+  },
+  "deepLink.tbt": {
+   "median": 127,
+   "min": 112,
+   "max": 150,
+   "n": 7
+  }
+ },
+ "raw": [
+  {
+   "login": {
+    "loadMs": 1147,
+    "jsKB": 123.2919921875,
+    "requests": 14,
+    "fcp": 1072,
+    "lcp": 1072,
+    "tbt": 85
+   },
+   "navigate": {
+    "toChartMs": 897.2999999998137,
+    "toTableMs": 408.5,
+    "tbt": 91,
+    "jsKB": 112.83203125,
+    "renders": {
+     "page": 3,
+     "row": 19
+    }
+   },
+   "memory": {
+    "heapMB": 9.190135955810547,
+    "domNodes": 599
+   },
+   "typing": {
+    "settleMs": 49.90000000037253,
+    "worstEventMs": 32,
+    "tbt": 5,
+    "renders": {
+     "page": 10,
+     "chart": 5,
+     "row": 38
+    }
+   },
+   "select": {
+    "medianMs": 24,
+    "count": 5,
+    "rowRendersPerClick": 1
+   },
+   "sort": {
+    "settleMs": 109.29999999981374,
+    "rowRenders": 19
+   },
+   "deepLink": {
+    "toTableMs": 1247,
+    "jsKB": 235.015625,
+    "requests": 16,
+    "fcp": 744,
+    "lcp": 744,
+    "tbt": 112
+   }
+  },
+  {
+   "login": {
+    "loadMs": 1072,
+    "jsKB": 123.2919921875,
+    "requests": 14,
+    "fcp": 1024,
+    "lcp": 1024,
+    "tbt": 76
+   },
+   "navigate": {
+    "toChartMs": 934.2999999998137,
+    "toTableMs": 440.6999999997206,
+    "tbt": 97,
+    "jsKB": 112.83203125,
+    "renders": {
+     "page": 3,
+     "row": 19
+    }
+   },
+   "memory": {
+    "heapMB": 9.181774139404297,
+    "domNodes": 599
+   },
+   "typing": {
+    "settleMs": 59,
+    "worstEventMs": 24,
+    "tbt": 0,
+    "renders": {
+     "page": 10,
+     "chart": 5,
+     "row": 38
+    }
+   },
+   "select": {
+    "medianMs": 24,
+    "count": 5,
+    "rowRendersPerClick": 1
+   },
+   "sort": {
+    "settleMs": 161.10000000009313,
+    "rowRenders": 19
+   },
+   "deepLink": {
+    "toTableMs": 1310,
+    "jsKB": 235.015625,
+    "requests": 16,
+    "fcp": 756,
+    "lcp": 1232,
+    "tbt": 147
+   }
+  },
+  {
+   "login": {
+    "loadMs": 1072,
+    "jsKB": 123.2919921875,
+    "requests": 14,
+    "fcp": 1008,
+    "lcp": 1008,
+    "tbt": 69
+   },
+   "navigate": {
+    "toChartMs": 973.6999999997206,
+    "toTableMs": 454.10000000009313,
+    "tbt": 128,
+    "jsKB": 112.83203125,
+    "renders": {
+     "page": 3,
+     "row": 19
+    }
+   },
+   "memory": {
+    "heapMB": 9.345428466796875,
+    "domNodes": 599
+   },
+   "typing": {
+    "settleMs": 64.79999999981374,
+    "worstEventMs": 32,
+    "tbt": 0,
+    "renders": {
+     "page": 10,
+     "chart": 5,
+     "row": 38
+    }
+   },
+   "select": {
+    "medianMs": 24,
+    "count": 5,
+    "rowRendersPerClick": 1
+   },
+   "sort": {
+    "settleMs": 120.8000000002794,
+    "rowRenders": 19
+   },
+   "deepLink": {
+    "toTableMs": 1249,
+    "jsKB": 235.015625,
+    "requests": 16,
+    "fcp": 756,
+    "lcp": 756,
+    "tbt": 127
+   }
+  },
+  {
+   "login": {
+    "loadMs": 1085,
+    "jsKB": 123.2919921875,
+    "requests": 14,
+    "fcp": 1040,
+    "lcp": 1040,
+    "tbt": 78
+   },
+   "navigate": {
+    "toChartMs": 894.6000000000931,
+    "toTableMs": 398.10000000009313,
+    "tbt": 72,
+    "jsKB": 112.83203125,
+    "renders": {
+     "page": 3,
+     "row": 19
+    }
+   },
+   "memory": {
+    "heapMB": 9.507061004638672,
+    "domNodes": 599
+   },
+   "typing": {
+    "settleMs": 58.799999999813735,
+    "worstEventMs": 24,
+    "tbt": 0,
+    "renders": {
+     "page": 10,
+     "chart": 5,
+     "row": 38
+    }
+   },
+   "select": {
+    "medianMs": 24,
+    "count": 5,
+    "rowRendersPerClick": 1
+   },
+   "sort": {
+    "settleMs": 110.39999999990687,
+    "rowRenders": 19
+   },
+   "deepLink": {
+    "toTableMs": 1258,
+    "jsKB": 235.015625,
+    "requests": 16,
+    "fcp": 736,
+    "lcp": 736,
+    "tbt": 134
+   }
+  },
+  {
+   "login": {
+    "loadMs": 1101,
+    "jsKB": 123.2919921875,
+    "requests": 14,
+    "fcp": 1044,
+    "lcp": 1044,
+    "tbt": 74
+   },
+   "navigate": {
+    "toChartMs": 892.7999999998137,
+    "toTableMs": 415.1999999997206,
+    "tbt": 94,
+    "jsKB": 112.83203125,
+    "renders": {
+     "page": 3,
+     "row": 19
+    }
+   },
+   "memory": {
+    "heapMB": 9.204364776611328,
+    "domNodes": 599
+   },
+   "typing": {
+    "settleMs": 71.59999999962747,
+    "worstEventMs": 24,
+    "tbt": 0,
+    "renders": {
+     "page": 10,
+     "chart": 5,
+     "row": 38
+    }
+   },
+   "select": {
+    "medianMs": 24,
+    "count": 5,
+    "rowRendersPerClick": 1
+   },
+   "sort": {
+    "settleMs": 100.09999999962747,
+    "rowRenders": 19
+   },
+   "deepLink": {
+    "toTableMs": 1259,
+    "jsKB": 235.015625,
+    "requests": 16,
+    "fcp": 756,
+    "lcp": 756,
+    "tbt": 123
+   }
+  },
+  {
+   "login": {
+    "loadMs": 1103,
+    "jsKB": 123.2919921875,
+    "requests": 14,
+    "fcp": 1056,
+    "lcp": 1056,
+    "tbt": 91
+   },
+   "navigate": {
+    "toChartMs": 911.5,
+    "toTableMs": 417.29999999981374,
+    "tbt": 98,
+    "jsKB": 112.83203125,
+    "renders": {
+     "page": 3,
+     "row": 19
+    }
+   },
+   "memory": {
+    "heapMB": 9.152992248535156,
+    "domNodes": 592
+   },
+   "typing": {
+    "settleMs": 70.09999999962747,
+    "worstEventMs": 24,
+    "tbt": 0,
+    "renders": {
+     "page": 10,
+     "chart": 5,
+     "row": 38
+    }
+   },
+   "select": {
+    "medianMs": 24,
+    "count": 5,
+    "rowRendersPerClick": 1
+   },
+   "sort": {
+    "settleMs": 88.1999999997206,
+    "rowRenders": 19
+   },
+   "deepLink": {
+    "toTableMs": 1309,
+    "jsKB": 235.015625,
+    "requests": 16,
+    "fcp": 776,
+    "lcp": 1268,
+    "tbt": 150
+   }
+  },
+  {
+   "login": {
+    "loadMs": 1113,
+    "jsKB": 123.2919921875,
+    "requests": 14,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 78
+   },
+   "navigate": {
+    "toChartMs": 932.2000000001863,
+    "toTableMs": 437.20000000018626,
+    "tbt": 101,
+    "jsKB": 112.83203125,
+    "renders": {
+     "page": 3,
+     "row": 19
+    }
+   },
+   "memory": {
+    "heapMB": 9.33603286743164,
+    "domNodes": 599
+   },
+   "typing": {
+    "settleMs": 103.8000000002794,
+    "worstEventMs": 32,
+    "tbt": 6,
+    "renders": {
+     "page": 10,
+     "chart": 5,
+     "row": 38
+    }
+   },
+   "select": {
+    "medianMs": 24,
+    "count": 5,
+    "rowRendersPerClick": 1
+   },
+   "sort": {
+    "settleMs": 111.3000000002794,
+    "rowRenders": 19
+   },
+   "deepLink": {
+    "toTableMs": 1244,
+    "jsKB": 235.015625,
+    "requests": 16,
+    "fcp": 744,
+    "lcp": 744,
+    "tbt": 115
+   }
+  }
+ ]
+}

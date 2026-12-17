@@ -1,0 +1,62 @@
+{
+ "label": "opt-2-virtualization",
+ "runs": 3,
+ "summary": {
+  "score": 65,
+  "fcp": 3540.773,
+  "lcp": 3540.773,
+  "tbt": 0,
+  "si": 2610,
+  "cls": 0,
+  "bytes": 239222,
+  "dom": 578,
+  "bootupMs": 1022.4839999999847,
+  "mainThreadMs": 1613.8289999999834,
+  "scriptEvalMs": 1014.5919999999844,
+  "unusedJsKB": 117.7451171875
+ },
+ "raw": [
+  {
+   "score": 66,
+   "fcp": 3419.69,
+   "lcp": 3419.69,
+   "tbt": 0,
+   "si": 2537,
+   "cls": 0,
+   "bytes": 239222,
+   "dom": 578,
+   "bootupMs": 921.0549999999848,
+   "mainThreadMs": 1453.1039999999848,
+   "scriptEvalMs": 912.5579999999848,
+   "unusedJsKB": 117.7451171875
+  },
+  {
+   "score": 65,
+   "fcp": 3540.773,
+   "lcp": 3540.773,
+   "tbt": 0,
+   "si": 2610,
+   "cls": 0,
+   "bytes": 239222,
+   "dom": 578,
+   "bootupMs": 1022.4839999999847,
+   "mainThreadMs": 1613.8289999999834,
+   "scriptEvalMs": 1014.5919999999844,
+   "unusedJsKB": 117.7451171875
+  },
+  {
+   "score": 64,
+   "fcp": 3620.462,
+   "lcp": 3620.462,
+   "tbt": 0,
+   "si": 2674,
+   "cls": 0,
+   "bytes": 239222,
+   "dom": 578,
+   "bootupMs": 1030.6519999999816,
+   "mainThreadMs": 1648.4289999999787,
+   "scriptEvalMs": 1022.6259999999813,
+   "unusedJsKB": 117.7451171875
+  }
+ ]
+}

@@ -1,3 +1,35 @@
+# Advanced Frontend, Assignment 2: performance profiling and optimisation
+
+This repository now also contains the Assignment 2 case study: an **assessment registry with 5,000 records**
+(route `/records`, nav item "Registry"), first built with typical performance problems and then optimised step by step.
+The history is the experiment: every step is a tagged commit, so each technique can be measured separately.
+
+| Tag | What it is |
+|---|---|
+| `assignment-1` | the modular application of Assignment 1 |
+| `baseline` | registry page, eager imports, no memoisation, O(n^2) percentile, all 5,000 rows in the DOM |
+| `opt-1-memoization` | `useMemo`, `useCallback`, `React.memo`, `useDeferredValue`, O(n log n) percentile |
+| `opt-2-virtualization` | list virtualisation with `react-window` (div grid with ARIA roles) |
+| `opt-3-lazy-loading` | `React.lazy` routes, lazy chart, vendor chunks (`vite.config.ts`) |
+| `opt-3b-lazy-refined` | chart chunk requested in parallel with the data, reserved chart space (CLS) |
+
+Results, method, trade-offs: `docs/Assignment2_Technical_Report.pdf`. Raw data: `perf/results/` (JSON, Lighthouse HTML reports).
+Steps for your own React DevTools Profiler recordings: `docs/PROFILER_GUIDE.md`. Defense notes: `docs/Defense_Notes_A2.md`.
+The registry data is synthetic (seeded generator, pseudonymous codes, no clinical meaning).
+
+```bash
+git checkout baseline                      # or any tag above
+VITE_MOCK_LATENCY=0 npm run build          # production build without the artificial API delay
+cd perf && npm install                     # Playwright (uses the system Chrome), Lighthouse
+node measure.mjs --dist ../dist --label baseline --runs 7      # 4x CPU slowdown, 4 Mbit/s, medians
+node lighthouse.mjs --dist ../dist --label baseline --runs 3   # add --method devtools or --page login
+./run-all.sh 7 && ./run-lighthouse.sh 3    # all tags (builds each in a temporary worktree)
+python3 summarize.py && python3 make_figures.py
+```
+`CHROME_PATH` selects another Chrome binary. Absolute times depend on the machine; compare versions measured on the same machine.
+
+---
+
 # Child Development Profile: modular frontend architecture (React + TypeScript + Redux Toolkit)
 
 Assignment 1: *Design and implementation of a modular frontend application architecture.*

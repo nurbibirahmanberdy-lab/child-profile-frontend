@@ -78,7 +78,9 @@ async function oneRun(browser, base) {
   await page.waitForFunction(() => document.querySelector('[data-testid=result-count]')?.textContent === '5000', null, { timeout: 120000, polling: 50 });
   await page.evaluate(() => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res))));
   const nav = await page.evaluate(() => ({ t: performance.now() - window.__t0, tbt: window.__m.longTasks.reduce((s, [, d]) => s + Math.max(0, d - 50), 0), perf: { ...window.__perf } }));
-  r.navigate = { toTableMs: nav.t, tbt: nav.tbt, jsKB: jsBytes / 1024, renders: nav.perf };
+  await page.waitForSelector('.histogram .recharts-surface', { timeout: 120000 });
+  const chartMs = await page.evaluate(() => performance.now() - window.__t0);
+  r.navigate = { toChartMs: chartMs, toTableMs: nav.t, tbt: nav.tbt, jsKB: jsBytes / 1024, renders: nav.perf };
 
   // ---- 4. memory and DOM size on the registry page
   await cdp.send('HeapProfiler.enable');

@@ -1,0 +1,1020 @@
+{
+ "harness": {
+  "baseline": {
+   "login.loadMs": 1000,
+   "login.jsKB": 224.275390625,
+   "login.requests": 3,
+   "login.fcp": 932,
+   "login.lcp": 932,
+   "login.tbt": 92,
+   "navigate.toChartMs": 6864.200000000186,
+   "navigate.toTableMs": 6268.600000000093,
+   "navigate.tbt": 5792,
+   "navigate.jsKB": 0,
+   "navigate.renders.page": 3,
+   "navigate.renders.chart": 1,
+   "navigate.renders.row": 5000,
+   "memory.heapMB": 33.64972686767578,
+   "memory.domNodes": 95225,
+   "typing.settleMs": 170,
+   "typing.worstEventMs": 2056,
+   "typing.tbt": 5382,
+   "typing.renders.page": 5,
+   "typing.renders.chart": 5,
+   "typing.renders.row": 16099,
+   "select.medianMs": 80,
+   "select.count": 5,
+   "select.rowRendersPerClick": 100,
+   "sort.settleMs": 7761.9000000003725,
+   "sort.rowRenders": 5000,
+   "deepLink.toTableMs": 6208,
+   "deepLink.jsKB": 224.275390625,
+   "deepLink.requests": 4,
+   "deepLink.fcp": 5744,
+   "deepLink.lcp": 5744,
+   "deepLink.tbt": 4412
+  },
+  "opt-1-memoization": {
+   "login.loadMs": 985,
+   "login.jsKB": 224.359375,
+   "login.requests": 3,
+   "login.fcp": 912,
+   "login.lcp": 912,
+   "login.tbt": 89,
+   "navigate.toChartMs": 5539.399999999907,
+   "navigate.toTableMs": 4990.100000000093,
+   "navigate.tbt": 4576,
+   "navigate.jsKB": 0,
+   "navigate.renders.page": 3,
+   "navigate.renders.chart": 1,
+   "navigate.renders.row": 5000,
+   "memory.heapMB": 33.680442810058594,
+   "memory.domNodes": 95225,
+   "typing.settleMs": 518,
+   "typing.worstEventMs": 320,
+   "typing.tbt": 639,
+   "typing.renders.page": 10,
+   "typing.renders.chart": 3,
+   "typing.renders.row": 384,
+   "select.medianMs": 32,
+   "select.count": 5,
+   "select.rowRendersPerClick": 1,
+   "sort.settleMs": 5342,
+   "sort.rowRenders": 0,
+   "deepLink.toTableMs": 5774,
+   "deepLink.jsKB": 224.359375,
+   "deepLink.requests": 4,
+   "deepLink.fcp": 5312,
+   "deepLink.lcp": 5312,
+   "deepLink.tbt": 3962
+  },
+  "opt-2-virtualization": {
+   "login.loadMs": 997,
+   "login.jsKB": 230.34765625,
+   "login.requests": 3,
+   "login.fcp": 940,
+   "login.lcp": 940,
+   "login.tbt": 88,
+   "navigate.toChartMs": 487.40000000037253,
+   "navigate.toTableMs": 457.3000000002794,
+   "navigate.tbt": 274,
+   "navigate.jsKB": 0,
+   "navigate.renders.page": 3,
+   "navigate.renders.chart": 1,
+   "navigate.renders.row": 19,
+   "memory.heapMB": 9.08480453491211,
+   "memory.domNodes": 585,
+   "typing.settleMs": 36.299999999813735,
+   "typing.worstEventMs": 24,
+   "typing.tbt": 0,
+   "typing.renders.page": 10,
+   "typing.renders.chart": 5,
+   "typing.renders.row": 38,
+   "select.medianMs": 24,
+   "select.count": 5,
+   "select.rowRendersPerClick": 1,
+   "sort.settleMs": 99.3000000002794,
+   "sort.rowRenders": 19,
+   "deepLink.toTableMs": 1312,
+   "deepLink.jsKB": 230.34765625,
+   "deepLink.requests": 3,
+   "deepLink.fcp": 1260,
+   "deepLink.lcp": 1260,
+   "deepLink.tbt": 345
+  },
+  "opt-3-lazy-loading": {
+   "login.loadMs": 1089,
+   "login.jsKB": 123.294921875,
+   "login.requests": 14,
+   "login.fcp": 1028,
+   "login.lcp": 1028,
+   "login.tbt": 73,
+   "navigate.toChartMs": 958.4000000003725,
+   "navigate.toTableMs": 429.60000000009313,
+   "navigate.tbt": 101,
+   "navigate.jsKB": 112.8271484375,
+   "navigate.renders.page": 3,
+   "navigate.renders.row": 19,
+   "memory.heapMB": 9.181148529052734,
+   "memory.domNodes": 599,
+   "typing.settleMs": 64.6999999997206,
+   "typing.worstEventMs": 24,
+   "typing.tbt": 0,
+   "typing.renders.page": 10,
+   "typing.renders.chart": 5,
+   "typing.renders.row": 38,
+   "select.medianMs": 24,
+   "select.count": 5,
+   "select.rowRendersPerClick": 1,
+   "sort.settleMs": 105.90000000037253,
+   "sort.rowRenders": 19,
+   "deepLink.toTableMs": 1209,
+   "deepLink.jsKB": 130.7392578125,
+   "deepLink.requests": 14,
+   "deepLink.fcp": 736,
+   "deepLink.lcp": 736,
+   "deepLink.tbt": 128
+  },
+  "opt-3b-lazy-refined": {
+   "login.loadMs": 1101,
+   "login.jsKB": 123.2919921875,
+   "login.requests": 14,
+   "login.fcp": 1044,
+   "login.lcp": 1044,
+   "login.tbt": 78,
+   "navigate.toChartMs": 911.5,
+   "navigate.toTableMs": 417.29999999981374,
+   "navigate.tbt": 97,
+   "navigate.jsKB": 112.83203125,
+   "navigate.renders.page": 3,
+   "navigate.renders.row": 19,
+   "memory.heapMB": 9.204364776611328,
+   "memory.domNodes": 599,
+   "typing.settleMs": 64.79999999981374,
+   "typing.worstEventMs": 24,
+   "typing.tbt": 0,
+   "typing.renders.page": 10,
+   "typing.renders.chart": 5,
+   "typing.renders.row": 38,
+   "select.medianMs": 24,
+   "select.count": 5,
+   "select.rowRendersPerClick": 1,
+   "sort.settleMs": 110.39999999990687,
+   "sort.rowRenders": 19,
+   "deepLink.toTableMs": 1258,
+   "deepLink.jsKB": 235.015625,
+   "deepLink.requests": 16,
+   "deepLink.fcp": 756,
+   "deepLink.lcp": 756,
+   "deepLink.tbt": 127
+  }
+ },
+ "harness_range": {
+  "baseline": {
+   "login.loadMs": [
+    955,
+    1163
+   ],
+   "login.jsKB": [
+    224.275390625,
+    224.275390625
+   ],
+   "login.requests": [
+    3,
+    3
+   ],
+   "login.fcp": [
+    888,
+    1060
+   ],
+   "login.lcp": [
+    888,
+    1060
+   ],
+   "login.tbt": [
+    75,
+    173
+   ],
+   "navigate.toChartMs": [
+    5998.299999999814,
+    7534.899999999907
+   ],
+   "navigate.toTableMs": [
+    5526.299999999814,
+    6908.299999999814
+   ],
+   "navigate.tbt": [
+    5142,
+    6348
+   ],
+   "navigate.jsKB": [
+    0,
+    0
+   ],
+   "navigate.renders.page": [
+    3,
+    3
+   ],
+   "navigate.renders.chart": [
+    1,
+    1
+   ],
+   "navigate.renders.row": [
+    5000,
+    5000
+   ],
+   "memory.heapMB": [
+    33.47417068481445,
+    33.675376892089844
+   ],
+   "memory.domNodes": [
+    95225,
+    95225
+   ],
+   "typing.settleMs": [
+    140.20000000018626,
+    181.5
+   ],
+   "typing.worstEventMs": [
+    1808,
+    2248
+   ],
+   "typing.tbt": [
+    5008,
+    6327
+   ],
+   "typing.renders.page": [
+    5,
+    5
+   ],
+   "typing.renders.chart": [
+    5,
+    5
+   ],
+   "typing.renders.row": [
+    16099,
+    16099
+   ],
+   "select.medianMs": [
+    64,
+    88
+   ],
+   "select.count": [
+    5,
+    5
+   ],
+   "select.rowRendersPerClick": [
+    100,
+    100
+   ],
+   "sort.settleMs": [
+    6897.399999999907,
+    8053.0999999996275
+   ],
+   "sort.rowRenders": [
+    5000,
+    5000
+   ],
+   "deepLink.toTableMs": [
+    5772,
+    6430
+   ],
+   "deepLink.jsKB": [
+    224.275390625,
+    224.275390625
+   ],
+   "deepLink.requests": [
+    4,
+    4
+   ],
+   "deepLink.fcp": [
+    5580,
+    6024
+   ],
+   "deepLink.lcp": [
+    5580,
+    6024
+   ],
+   "deepLink.tbt": [
+    4131,
+    4656
+   ]
+  },
+  "opt-1-memoization": {
+   "login.loadMs": [
+    956,
+    1068
+   ],
+   "login.jsKB": [
+    224.359375,
+    224.359375
+   ],
+   "login.requests": [
+    3,
+    3
+   ],
+   "login.fcp": [
+    900,
+    992
+   ],
+   "login.lcp": [
+    900,
+    992
+   ],
+   "login.tbt": [
+    80,
+    113
+   ],
+   "navigate.toChartMs": [
+    5191.600000000093,
+    6253.9000000003725
+   ],
+   "navigate.toTableMs": [
+    4651.200000000186,
+    5531.9000000003725
+   ],
+   "navigate.tbt": [
+    4187,
+    4905
+   ],
+   "navigate.jsKB": [
+    0,
+    0
+   ],
+   "navigate.renders.page": [
+    3,
+    3
+   ],
+   "navigate.renders.chart": [
+    1,
+    1
+   ],
+   "navigate.renders.row": [
+    5000,
+    5000
+   ],
+   "memory.heapMB": [
+    33.656646728515625,
+    33.837276458740234
+   ],
+   "memory.domNodes": [
+    95225,
+    95225
+   ],
+   "typing.settleMs": [
+    431.8000000002794,
+    642.2000000001863
+   ],
+   "typing.worstEventMs": [
+    184,
+    752
+   ],
+   "typing.tbt": [
+    508,
+    1007
+   ],
+   "typing.renders.page": [
+    9,
+    10
+   ],
+   "typing.renders.chart": [
+    1,
+    5
+   ],
+   "typing.renders.row": [
+    100,
+    1099
+   ],
+   "select.medianMs": [
+    32,
+    48
+   ],
+   "select.count": [
+    5,
+    5
+   ],
+   "select.rowRendersPerClick": [
+    1,
+    1
+   ],
+   "sort.settleMs": [
+    4550.600000000093,
+    5984.300000000279
+   ],
+   "sort.rowRenders": [
+    0,
+    0
+   ],
+   "deepLink.toTableMs": [
+    5451,
+    6628
+   ],
+   "deepLink.jsKB": [
+    224.359375,
+    224.359375
+   ],
+   "deepLink.requests": [
+    4,
+    4
+   ],
+   "deepLink.fcp": [
+    5048,
+    6008
+   ],
+   "deepLink.lcp": [
+    5048,
+    6008
+   ],
+   "deepLink.tbt": [
+    3671,
+    4671
+   ]
+  },
+  "opt-2-virtualization": {
+   "login.loadMs": [
+    984,
+    1010
+   ],
+   "login.jsKB": [
+    230.34765625,
+    230.34765625
+   ],
+   "login.requests": [
+    3,
+    3
+   ],
+   "login.fcp": [
+    916,
+    964
+   ],
+   "login.lcp": [
+    916,
+    964
+   ],
+   "login.tbt": [
+    81,
+    92
+   ],
+   "navigate.toChartMs": [
+    466.89999999990687,
+    526.1000000000931
+   ],
+   "navigate.toTableMs": [
+    434.3000000002794,
+    488.5
+   ],
+   "navigate.tbt": [
+    235,
+    296
+   ],
+   "navigate.jsKB": [
+    0,
+    0
+   ],
+   "navigate.renders.page": [
+    3,
+    3
+   ],
+   "navigate.renders.chart": [
+    1,
+    1
+   ],
+   "navigate.renders.row": [
+    19,
+    19
+   ],
+   "memory.heapMB": [
+    9.069572448730469,
+    9.370864868164062
+   ],
+   "memory.domNodes": [
+    585,
+    585
+   ],
+   "typing.settleMs": [
+    24.799999999813735,
+    58.200000000186265
+   ],
+   "typing.worstEventMs": [
+    16,
+    24
+   ],
+   "typing.tbt": [
+    0,
+    0
+   ],
+   "typing.renders.page": [
+    10,
+    10
+   ],
+   "typing.renders.chart": [
+    5,
+    5
+   ],
+   "typing.renders.row": [
+    38,
+    38
+   ],
+   "select.medianMs": [
+    16,
+    24
+   ],
+   "select.count": [
+    5,
+    5
+   ],
+   "select.rowRendersPerClick": [
+    1,
+    1
+   ],
+   "sort.settleMs": [
+    89.8000000002794,
+    123.5
+   ],
+   "sort.rowRenders": [
+    19,
+    19
+   ],
+   "deepLink.toTableMs": [
+    1266,
+    1452
+   ],
+   "deepLink.jsKB": [
+    230.34765625,
+    230.34765625
+   ],
+   "deepLink.requests": [
+    3,
+    3
+   ],
+   "deepLink.fcp": [
+    1228,
+    1408
+   ],
+   "deepLink.lcp": [
+    1228,
+    1408
+   ],
+   "deepLink.tbt": [
+    328,
+    473
+   ]
+  },
+  "opt-3-lazy-loading": {
+   "login.loadMs": [
+    1059,
+    1130
+   ],
+   "login.jsKB": [
+    123.294921875,
+    123.294921875
+   ],
+   "login.requests": [
+    14,
+    14
+   ],
+   "login.fcp": [
+    996,
+    1056
+   ],
+   "login.lcp": [
+    996,
+    1056
+   ],
+   "login.tbt": [
+    67,
+    98
+   ],
+   "navigate.toChartMs": [
+    923.3000000002794,
+    1274
+   ],
+   "navigate.toTableMs": [
+    402.6999999997206,
+    447.89999999990687
+   ],
+   "navigate.tbt": [
+    82,
+    111
+   ],
+   "navigate.jsKB": [
+    112.8271484375,
+    112.8271484375
+   ],
+   "navigate.renders.page": [
+    3,
+    3
+   ],
+   "navigate.renders.row": [
+    19,
+    19
+   ],
+   "memory.heapMB": [
+    9.153095245361328,
+    9.519596099853516
+   ],
+   "memory.domNodes": [
+    599,
+    599
+   ],
+   "typing.settleMs": [
+    50,
+    77.89999999990687
+   ],
+   "typing.worstEventMs": [
+    24,
+    32
+   ],
+   "typing.tbt": [
+    0,
+    0
+   ],
+   "typing.renders.page": [
+    10,
+    10
+   ],
+   "typing.renders.chart": [
+    5,
+    5
+   ],
+   "typing.renders.row": [
+    38,
+    38
+   ],
+   "select.medianMs": [
+    24,
+    32
+   ],
+   "select.count": [
+    5,
+    5
+   ],
+   "select.rowRendersPerClick": [
+    1,
+    1
+   ],
+   "sort.settleMs": [
+    96.29999999981374,
+    114
+   ],
+   "sort.rowRenders": [
+    19,
+    19
+   ],
+   "deepLink.toTableMs": [
+    1198,
+    1252
+   ],
+   "deepLink.jsKB": [
+    130.7392578125,
+    131.44140625
+   ],
+   "deepLink.requests": [
+    14,
+    15
+   ],
+   "deepLink.fcp": [
+    708,
+    776
+   ],
+   "deepLink.lcp": [
+    708,
+    1176
+   ],
+   "deepLink.tbt": [
+    95,
+    146
+   ]
+  },
+  "opt-3b-lazy-refined": {
+   "login.loadMs": [
+    1072,
+    1147
+   ],
+   "login.jsKB": [
+    123.2919921875,
+    123.2919921875
+   ],
+   "login.requests": [
+    14,
+    14
+   ],
+   "login.fcp": [
+    1008,
+    1072
+   ],
+   "login.lcp": [
+    1008,
+    1072
+   ],
+   "login.tbt": [
+    69,
+    91
+   ],
+   "navigate.toChartMs": [
+    892.7999999998137,
+    973.6999999997206
+   ],
+   "navigate.toTableMs": [
+    398.10000000009313,
+    454.10000000009313
+   ],
+   "navigate.tbt": [
+    72,
+    128
+   ],
+   "navigate.jsKB": [
+    112.83203125,
+    112.83203125
+   ],
+   "navigate.renders.page": [
+    3,
+    3
+   ],
+   "navigate.renders.row": [
+    19,
+    19
+   ],
+   "memory.heapMB": [
+    9.152992248535156,
+    9.507061004638672
+   ],
+   "memory.domNodes": [
+    592,
+    599
+   ],
+   "typing.settleMs": [
+    49.90000000037253,
+    103.8000000002794
+   ],
+   "typing.worstEventMs": [
+    24,
+    32
+   ],
+   "typing.tbt": [
+    0,
+    6
+   ],
+   "typing.renders.page": [
+    10,
+    10
+   ],
+   "typing.renders.chart": [
+    5,
+    5
+   ],
+   "typing.renders.row": [
+    38,
+    38
+   ],
+   "select.medianMs": [
+    24,
+    24
+   ],
+   "select.count": [
+    5,
+    5
+   ],
+   "select.rowRendersPerClick": [
+    1,
+    1
+   ],
+   "sort.settleMs": [
+    88.1999999997206,
+    161.10000000009313
+   ],
+   "sort.rowRenders": [
+    19,
+    19
+   ],
+   "deepLink.toTableMs": [
+    1244,
+    1310
+   ],
+   "deepLink.jsKB": [
+    235.015625,
+    235.015625
+   ],
+   "deepLink.requests": [
+    16,
+    16
+   ],
+   "deepLink.fcp": [
+    736,
+    776
+   ],
+   "deepLink.lcp": [
+    736,
+    1268
+   ],
+   "deepLink.tbt": [
+    112,
+    150
+   ]
+  }
+ },
+ "lighthouse_records_devtools": {
+  "baseline": {
+   "score": 25,
+   "fcp": 9694.634,
+   "lcp": 9694.634,
+   "tbt": 1604.5789999999997,
+   "si": 6157,
+   "cls": 0,
+   "bytes": 232921,
+   "dom": 95218,
+   "bootupMs": 2711.412000000071,
+   "mainThreadMs": 9727.081000000073,
+   "scriptEvalMs": 2704.945000000071,
+   "unusedJsKB": 115.1533203125
+  },
+  "opt-1-memoization": {
+   "score": 26,
+   "fcp": 8780.08,
+   "lcp": 8780.08,
+   "tbt": 1533.402,
+   "si": 5645,
+   "cls": 0,
+   "bytes": 233009,
+   "dom": 95218,
+   "bootupMs": 1938.8139999999783,
+   "mainThreadMs": 8775.028999999971,
+   "scriptEvalMs": 1932.445999999978,
+   "unusedJsKB": 115.0322265625
+  },
+  "opt-2-virtualization": {
+   "score": 65,
+   "fcp": 3540.773,
+   "lcp": 3540.773,
+   "tbt": 0,
+   "si": 2610,
+   "cls": 0,
+   "bytes": 239222,
+   "dom": 578,
+   "bootupMs": 1022.4839999999847,
+   "mainThreadMs": 1613.8289999999834,
+   "scriptEvalMs": 1014.5919999999844,
+   "unusedJsKB": 117.7451171875
+  },
+  "opt-3-lazy-loading": {
+   "score": 51,
+   "fcp": 2202.727,
+   "lcp": 2994.022,
+   "tbt": 421.57900000000063,
+   "si": 2682,
+   "cls": 0.02834870976185339,
+   "bytes": 243966,
+   "dom": 578,
+   "bootupMs": 916.8059999999849,
+   "mainThreadMs": 1437.5519999999824,
+   "scriptEvalMs": 910.2749999999842,
+   "unusedJsKB": 102.8212890625
+  },
+  "opt-3b-lazy-refined": {
+   "score": 46,
+   "fcp": 2226.621,
+   "lcp": 2883.655,
+   "tbt": 607.4850000000001,
+   "si": 2748,
+   "cls": 0.009393568223798663,
+   "bytes": 243997,
+   "dom": 578,
+   "bootupMs": 1132.5719999999858,
+   "mainThreadMs": 1796.763999999983,
+   "scriptEvalMs": 1126.2699999999845,
+   "unusedJsKB": 102.8212890625
+  }
+ },
+ "lighthouse_records_simulated": {
+  "baseline": {
+   "score": 60,
+   "fcp": 761.7327,
+   "lcp": 761.7327,
+   "tbt": 4590.5,
+   "si": 3733.0658994624046,
+   "cls": 0,
+   "bytes": 232921,
+   "dom": 95218,
+   "bootupMs": 2962.943999999935,
+   "mainThreadMs": 10198.671999999933,
+   "scriptEvalMs": 2957.0519999999347,
+   "unusedJsKB": 115.1533203125
+  },
+  "opt-1-memoization": {
+   "score": 61,
+   "fcp": 760.1892,
+   "lcp": 760.1892,
+   "tbt": 4206.9054,
+   "si": 3531.6537319629806,
+   "cls": 0,
+   "bytes": 233009,
+   "dom": 95218,
+   "bootupMs": 1993.975999999959,
+   "mainThreadMs": 9551.999999999955,
+   "scriptEvalMs": 1986.7639999999578,
+   "unusedJsKB": 115.0322265625
+  },
+  "opt-2-virtualization": {
+   "score": 77,
+   "fcp": 753.9966999999999,
+   "lcp": 753.9966999999999,
+   "tbt": 474,
+   "si": 1372.9696616964518,
+   "cls": 0,
+   "bytes": 239222,
+   "dom": 578,
+   "bootupMs": 1261.8120000000092,
+   "mainThreadMs": 1950.5800000000058,
+   "scriptEvalMs": 1251.9160000000077,
+   "unusedJsKB": 117.7451171875
+  },
+  "opt-3-lazy-loading": {
+   "score": 61,
+   "fcp": 1164.10375,
+   "lcp": 3427.214,
+   "tbt": 347.0000000000002,
+   "si": 1687.076836288636,
+   "cls": 0.03773130974519957,
+   "bytes": 243966,
+   "dom": 578,
+   "bootupMs": 1304.4280000000037,
+   "mainThreadMs": 2252.3960000000066,
+   "scriptEvalMs": 1298.4480000000012,
+   "unusedJsKB": 102.8212890625
+  },
+  "opt-3b-lazy-refined": {
+   "score": 59,
+   "fcp": 1046.5683,
+   "lcp": 3356.1366,
+   "tbt": 420.7492500000001,
+   "si": 1754.4576074871447,
+   "cls": 0.009382599983346182,
+   "bytes": 243997,
+   "dom": 578,
+   "bootupMs": 1393.3000000000031,
+   "mainThreadMs": 2382.288000000004,
+   "scriptEvalMs": 1386.4600000000003,
+   "unusedJsKB": 102.8212890625
+  }
+ },
+ "lighthouse_login_devtools": {
+  "baseline": {
+   "score": 74,
+   "fcp": 2834.314,
+   "lcp": 2834.314,
+   "tbt": 0,
+   "si": 1348,
+   "cls": 0,
+   "bytes": 232921,
+   "dom": 14,
+   "bootupMs": 267.9310000000003,
+   "mainThreadMs": 548.1380000000004,
+   "scriptEvalMs": 255.90300000000036,
+   "unusedJsKB": 165.2333984375
+  },
+  "opt-3b-lazy-refined": {
+   "score": 72,
+   "fcp": 2820.636,
+   "lcp": 2820.636,
+   "tbt": 0,
+   "si": 1895,
+   "cls": 0,
+   "bytes": 129646,
+   "dom": 14,
+   "bootupMs": 246.8160000000005,
+   "mainThreadMs": 549.4810000000003,
+   "scriptEvalMs": 242.25900000000044,
+   "unusedJsKB": 58.07421875
+  }
+ },
+ "lighthouse_login_simulated": {
+  "baseline": {
+   "score": 98,
+   "fcp": 755.6811,
+   "lcp": 755.6811,
+   "tbt": 89,
+   "si": 755.6811,
+   "cls": 0,
+   "bytes": 232921,
+   "dom": 14,
+   "bootupMs": 226.756,
+   "mainThreadMs": 604.6400000000003,
+   "scriptEvalMs": 220.27599999999995,
+   "unusedJsKB": 165.2333984375
+  },
+  "opt-3b-lazy-refined": {
+   "score": 98,
+   "fcp": 755.5251000000001,
+   "lcp": 755.5251000000001,
+   "tbt": 103,
+   "si": 755.5251000000001,
+   "cls": 0,
+   "bytes": 129646,
+   "dom": 14,
+   "bootupMs": 244.6999999999999,
+   "mainThreadMs": 629.7120000000003,
+   "scriptEvalMs": 240.52799999999985,
+   "unusedJsKB": 58.1025390625
+  }
+ }
+}

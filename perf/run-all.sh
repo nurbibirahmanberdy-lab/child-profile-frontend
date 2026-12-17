@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 RUNS="${1:-7}"
-for TAG in baseline opt-1-memoization opt-2-virtualization opt-3-lazy-loading; do
+for TAG in ${TAGS:-baseline opt-1-memoization opt-2-virtualization opt-3-lazy-loading opt-3b-lazy-refined}; do
   WT="/tmp/wt-$TAG"
   rm -rf "$WT"; git -C "$ROOT" worktree prune; git -C "$ROOT" worktree add -f --detach "$WT" "$TAG" >/dev/null
   ln -s "$ROOT/node_modules" "$WT/node_modules"

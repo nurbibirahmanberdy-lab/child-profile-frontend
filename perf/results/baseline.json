@@ -10,9 +10,9 @@
  },
  "summary": {
   "login.loadMs": {
-   "median": 1025,
-   "min": 979,
-   "max": 1107,
+   "median": 1000,
+   "min": 955,
+   "max": 1163,
    "n": 7
   },
   "login.jsKB": {
@@ -28,33 +28,39 @@
    "n": 7
   },
   "login.fcp": {
-   "median": 952,
-   "min": 916,
-   "max": 1016,
+   "median": 932,
+   "min": 888,
+   "max": 1060,
    "n": 7
   },
   "login.lcp": {
-   "median": 952,
-   "min": 916,
-   "max": 1016,
+   "median": 932,
+   "min": 888,
+   "max": 1060,
    "n": 7
   },
   "login.tbt": {
-   "median": 99,
-   "min": 77,
-   "max": 146,
+   "median": 92,
+   "min": 75,
+   "max": 173,
+   "n": 7
+  },
+  "navigate.toChartMs": {
+   "median": 6864.200000000186,
+   "min": 5998.299999999814,
+   "max": 7534.899999999907,
    "n": 7
   },
   "navigate.toTableMs": {
-   "median": 6456.400000000023,
-   "min": 5669.79999999993,
-   "max": 6884.699999999953,
+   "median": 6268.600000000093,
+   "min": 5526.299999999814,
+   "max": 6908.299999999814,
    "n": 7
   },
   "navigate.tbt": {
-   "median": 5972,
-   "min": 5274,
-   "max": 6413,
+   "median": 5792,
+   "min": 5142,
+   "max": 6348,
    "n": 7
   },
   "navigate.jsKB": {
@@ -82,9 +88,9 @@
    "n": 7
   },
   "memory.heapMB": {
-   "median": 32.164306640625,
-   "min": 32.006317138671875,
-   "max": 32.28434371948242,
+   "median": 33.64972686767578,
+   "min": 33.47417068481445,
+   "max": 33.675376892089844,
    "n": 7
   },
   "memory.domNodes": {
@@ -94,21 +100,21 @@
    "n": 7
   },
   "typing.settleMs": {
-   "median": 184.39999999990687,
-   "min": 153.29999999993015,
-   "max": 219.5,
+   "median": 170,
+   "min": 140.20000000018626,
+   "max": 181.5,
    "n": 7
   },
   "typing.worstEventMs": {
-   "median": 2120,
-   "min": 1736,
-   "max": 2808,
+   "median": 2056,
+   "min": 1808,
+   "max": 2248,
    "n": 7
   },
   "typing.tbt": {
-   "median": 6029,
-   "min": 4722,
-   "max": 8107,
+   "median": 5382,
+   "min": 5008,
+   "max": 6327,
    "n": 7
   },
   "typing.renders.page": {
@@ -130,9 +136,9 @@
    "n": 7
   },
   "select.medianMs": {
-   "median": 88,
-   "min": 80,
-   "max": 112,
+   "median": 80,
+   "min": 64,
+   "max": 88,
    "n": 7
   },
   "select.count": {
@@ -148,9 +154,9 @@
    "n": 7
   },
   "sort.settleMs": {
-   "median": 7995.5,
-   "min": 7529.800000000047,
-   "max": 9603.5,
+   "median": 7761.9000000003725,
+   "min": 6897.399999999907,
+   "max": 8053.0999999996275,
    "n": 7
   },
   "sort.rowRenders": {
@@ -160,9 +166,9 @@
    "n": 7
   },
   "deepLink.toTableMs": {
-   "median": 6488,
-   "min": 5881,
-   "max": 7065,
+   "median": 6208,
+   "min": 5772,
+   "max": 6430,
    "n": 7
   },
   "deepLink.jsKB": {
@@ -178,37 +184,38 @@
    "n": 7
   },
   "deepLink.fcp": {
-   "median": 6136,
-   "min": 5508,
-   "max": 6816,
+   "median": 5744,
+   "min": 5580,
+   "max": 6024,
    "n": 7
   },
   "deepLink.lcp": {
-   "median": 6136,
-   "min": 5508,
-   "max": 6816,
+   "median": 5744,
+   "min": 5580,
+   "max": 6024,
    "n": 7
   },
   "deepLink.tbt": {
-   "median": 4744,
-   "min": 4111,
-   "max": 5298,
+   "median": 4412,
+   "min": 4131,
+   "max": 4656,
    "n": 7
   }
  },
  "raw": [
   {
    "login": {
-    "loadMs": 1066,
+    "loadMs": 1163,
     "jsKB": 224.275390625,
     "requests": 3,
-    "fcp": 952,
-    "lcp": 952,
-    "tbt": 100
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 173
    },
    "navigate": {
-    "toTableMs": 6884.699999999953,
-    "tbt": 6413,
+    "toChartMs": 7534.899999999907,
+    "toTableMs": 6908.299999999814,
+    "tbt": 6348,
     "jsKB": 0,
     "renders": {
      "page": 3,
@@ -217,217 +224,13 @@
     }
    },
    "memory": {
-    "heapMB": 32.00908660888672,
+    "heapMB": 33.64972686767578,
     "domNodes": 95225
    },
    "typing": {
-    "settleMs": 207.29999999993015,
-    "worstEventMs": 2232,
-    "tbt": 6260,
-    "renders": {
-     "page": 5,
-     "chart": 5,
-     "row": 16099
-    }
-   },
-   "select": {
-    "medianMs": 88,
-    "count": 5,
-    "rowRendersPerClick": 100
-   },
-   "sort": {
-    "settleMs": 7889.599999999977,
-    "rowRenders": 5000
-   },
-   "deepLink": {
-    "toTableMs": 6488,
-    "jsKB": 224.275390625,
-    "requests": 4,
-    "fcp": 6136,
-    "lcp": 6136,
-    "tbt": 4744
-   }
-  },
-  {
-   "login": {
-    "loadMs": 1017,
-    "jsKB": 224.275390625,
-    "requests": 3,
-    "fcp": 968,
-    "lcp": 968,
-    "tbt": 98
-   },
-   "navigate": {
-    "toTableMs": 6456.400000000023,
-    "tbt": 5888,
-    "jsKB": 0,
-    "renders": {
-     "page": 3,
-     "chart": 1,
-     "row": 5000
-    }
-   },
-   "memory": {
-    "heapMB": 32.1693000793457,
-    "domNodes": 95225
-   },
-   "typing": {
-    "settleMs": 184.39999999990687,
-    "worstEventMs": 2120,
-    "tbt": 5869,
-    "renders": {
-     "page": 5,
-     "chart": 5,
-     "row": 16099
-    }
-   },
-   "select": {
-    "medianMs": 96,
-    "count": 5,
-    "rowRendersPerClick": 100
-   },
-   "sort": {
-    "settleMs": 8411.900000000023,
-    "rowRenders": 5000
-   },
-   "deepLink": {
-    "toTableMs": 6837,
-    "jsKB": 224.275390625,
-    "requests": 4,
-    "fcp": 6304,
-    "lcp": 6304,
-    "tbt": 5050
-   }
-  },
-  {
-   "login": {
-    "loadMs": 1028,
-    "jsKB": 224.275390625,
-    "requests": 3,
-    "fcp": 956,
-    "lcp": 956,
-    "tbt": 104
-   },
-   "navigate": {
-    "toTableMs": 6424,
-    "tbt": 5972,
-    "jsKB": 0,
-    "renders": {
-     "page": 3,
-     "chart": 1,
-     "row": 5000
-    }
-   },
-   "memory": {
-    "heapMB": 32.006317138671875,
-    "domNodes": 95225
-   },
-   "typing": {
-    "settleMs": 188.5,
-    "worstEventMs": 2088,
-    "tbt": 6119,
-    "renders": {
-     "page": 5,
-     "chart": 5,
-     "row": 16099
-    }
-   },
-   "select": {
-    "medianMs": 88,
-    "count": 5,
-    "rowRendersPerClick": 100
-   },
-   "sort": {
-    "settleMs": 8251.800000000047,
-    "rowRenders": 5000
-   },
-   "deepLink": {
-    "toTableMs": 6191,
-    "jsKB": 224.275390625,
-    "requests": 4,
-    "fcp": 5980,
-    "lcp": 5980,
-    "tbt": 4560
-   }
-  },
-  {
-   "login": {
-    "loadMs": 1025,
-    "jsKB": 224.275390625,
-    "requests": 3,
-    "fcp": 948,
-    "lcp": 948,
-    "tbt": 99
-   },
-   "navigate": {
-    "toTableMs": 6524.900000000023,
-    "tbt": 6066,
-    "jsKB": 0,
-    "renders": {
-     "page": 3,
-     "chart": 1,
-     "row": 5000
-    }
-   },
-   "memory": {
-    "heapMB": 32.164306640625,
-    "domNodes": 95225
-   },
-   "typing": {
-    "settleMs": 158.80000000004657,
-    "worstEventMs": 2224,
-    "tbt": 5994,
-    "renders": {
-     "page": 5,
-     "chart": 5,
-     "row": 16099
-    }
-   },
-   "select": {
-    "medianMs": 88,
-    "count": 5,
-    "rowRendersPerClick": 100
-   },
-   "sort": {
-    "settleMs": 7995.5,
-    "rowRenders": 5000
-   },
-   "deepLink": {
-    "toTableMs": 5883,
-    "jsKB": 224.275390625,
-    "requests": 4,
-    "fcp": 5508,
-    "lcp": 5508,
-    "tbt": 4111
-   }
-  },
-  {
-   "login": {
-    "loadMs": 990,
-    "jsKB": 224.275390625,
-    "requests": 3,
-    "fcp": 916,
-    "lcp": 916,
-    "tbt": 83
-   },
-   "navigate": {
-    "toTableMs": 5669.79999999993,
-    "tbt": 5274,
-    "jsKB": 0,
-    "renders": {
-     "page": 3,
-     "chart": 1,
-     "row": 5000
-    }
-   },
-   "memory": {
-    "heapMB": 32.163055419921875,
-    "domNodes": 95225
-   },
-   "typing": {
-    "settleMs": 153.29999999993015,
-    "worstEventMs": 1736,
-    "tbt": 4722,
+    "settleMs": 170,
+    "worstEventMs": 2056,
+    "tbt": 6077,
     "renders": {
      "page": 5,
      "chart": 5,
@@ -440,30 +243,31 @@
     "rowRendersPerClick": 100
    },
    "sort": {
-    "settleMs": 7529.800000000047,
+    "settleMs": 7977.0999999996275,
     "rowRenders": 5000
    },
    "deepLink": {
-    "toTableMs": 5881,
+    "toTableMs": 6208,
     "jsKB": 224.275390625,
     "requests": 4,
-    "fcp": 5548,
-    "lcp": 5548,
-    "tbt": 4304
+    "fcp": 6024,
+    "lcp": 6024,
+    "tbt": 4622
    }
   },
   {
    "login": {
-    "loadMs": 979,
+    "loadMs": 994,
     "jsKB": 224.275390625,
     "requests": 3,
-    "fcp": 916,
-    "lcp": 916,
-    "tbt": 77
+    "fcp": 932,
+    "lcp": 932,
+    "tbt": 92
    },
    "navigate": {
-    "toTableMs": 6369.099999999977,
-    "tbt": 5824,
+    "toChartMs": 6878.600000000093,
+    "toTableMs": 6268.600000000093,
+    "tbt": 5792,
     "jsKB": 0,
     "renders": {
      "page": 3,
@@ -472,13 +276,13 @@
     }
    },
    "memory": {
-    "heapMB": 32.16621398925781,
+    "heapMB": 33.474952697753906,
     "domNodes": 95225
    },
    "typing": {
-    "settleMs": 178.40000000002328,
-    "worstEventMs": 2088,
-    "tbt": 6029,
+    "settleMs": 180.79999999981374,
+    "worstEventMs": 2248,
+    "tbt": 6327,
     "renders": {
      "page": 5,
      "chart": 5,
@@ -486,35 +290,36 @@
     }
    },
    "select": {
-    "medianMs": 96,
+    "medianMs": 80,
     "count": 5,
     "rowRendersPerClick": 100
    },
    "sort": {
-    "settleMs": 7985.900000000023,
+    "settleMs": 7701.699999999721,
     "rowRenders": 5000
    },
    "deepLink": {
-    "toTableMs": 7065,
+    "toTableMs": 6417,
     "jsKB": 224.275390625,
     "requests": 4,
-    "fcp": 6816,
-    "lcp": 6816,
-    "tbt": 5298
+    "fcp": 6004,
+    "lcp": 6004,
+    "tbt": 4656
    }
   },
   {
    "login": {
-    "loadMs": 1107,
+    "loadMs": 1043,
     "jsKB": 224.275390625,
     "requests": 3,
-    "fcp": 1016,
-    "lcp": 1016,
-    "tbt": 146
+    "fcp": 960,
+    "lcp": 960,
+    "tbt": 104
    },
    "navigate": {
-    "toTableMs": 6737.099999999977,
-    "tbt": 6235,
+    "toChartMs": 6864.200000000186,
+    "toTableMs": 6312.4000000003725,
+    "tbt": 5919,
     "jsKB": 0,
     "renders": {
      "page": 3,
@@ -523,13 +328,13 @@
     }
    },
    "memory": {
-    "heapMB": 32.28434371948242,
+    "heapMB": 33.675376892089844,
     "domNodes": 95225
    },
    "typing": {
-    "settleMs": 219.5,
-    "worstEventMs": 2808,
-    "tbt": 8107,
+    "settleMs": 140.20000000018626,
+    "worstEventMs": 2000,
+    "tbt": 5175,
     "renders": {
      "page": 5,
      "chart": 5,
@@ -537,21 +342,229 @@
     }
    },
    "select": {
-    "medianMs": 112,
+    "medianMs": 64,
     "count": 5,
     "rowRendersPerClick": 100
    },
    "sort": {
-    "settleMs": 9603.5,
+    "settleMs": 6897.399999999907,
     "rowRenders": 5000
    },
    "deepLink": {
-    "toTableMs": 6809,
+    "toTableMs": 6108,
     "jsKB": 224.275390625,
     "requests": 4,
-    "fcp": 6388,
-    "lcp": 6388,
-    "tbt": 4898
+    "fcp": 5744,
+    "lcp": 5744,
+    "tbt": 4408
+   }
+  },
+  {
+   "login": {
+    "loadMs": 1019,
+    "jsKB": 224.275390625,
+    "requests": 3,
+    "fcp": 928,
+    "lcp": 928,
+    "tbt": 106
+   },
+   "navigate": {
+    "toChartMs": 6464,
+    "toTableMs": 5888.5,
+    "tbt": 5480,
+    "jsKB": 0,
+    "renders": {
+     "page": 3,
+     "chart": 1,
+     "row": 5000
+    }
+   },
+   "memory": {
+    "heapMB": 33.65114212036133,
+    "domNodes": 95225
+   },
+   "typing": {
+    "settleMs": 158,
+    "worstEventMs": 1896,
+    "tbt": 5079,
+    "renders": {
+     "page": 5,
+     "chart": 5,
+     "row": 16099
+    }
+   },
+   "select": {
+    "medianMs": 80,
+    "count": 5,
+    "rowRendersPerClick": 100
+   },
+   "sort": {
+    "settleMs": 7761.9000000003725,
+    "rowRenders": 5000
+   },
+   "deepLink": {
+    "toTableMs": 6050,
+    "jsKB": 224.275390625,
+    "requests": 4,
+    "fcp": 5712,
+    "lcp": 5712,
+    "tbt": 4296
+   }
+  },
+  {
+   "login": {
+    "loadMs": 972,
+    "jsKB": 224.275390625,
+    "requests": 3,
+    "fcp": 904,
+    "lcp": 904,
+    "tbt": 92
+   },
+   "navigate": {
+    "toChartMs": 7182.700000000186,
+    "toTableMs": 6595.799999999814,
+    "tbt": 6038,
+    "jsKB": 0,
+    "renders": {
+     "page": 3,
+     "chart": 1,
+     "row": 5000
+    }
+   },
+   "memory": {
+    "heapMB": 33.652130126953125,
+    "domNodes": 95225
+   },
+   "typing": {
+    "settleMs": 170.90000000037253,
+    "worstEventMs": 2232,
+    "tbt": 6035,
+    "renders": {
+     "page": 5,
+     "chart": 5,
+     "row": 16099
+    }
+   },
+   "select": {
+    "medianMs": 80,
+    "count": 5,
+    "rowRendersPerClick": 100
+   },
+   "sort": {
+    "settleMs": 8053.0999999996275,
+    "rowRenders": 5000
+   },
+   "deepLink": {
+    "toTableMs": 5772,
+    "jsKB": 224.275390625,
+    "requests": 4,
+    "fcp": 5580,
+    "lcp": 5580,
+    "tbt": 4131
+   }
+  },
+  {
+   "login": {
+    "loadMs": 955,
+    "jsKB": 224.275390625,
+    "requests": 3,
+    "fcp": 888,
+    "lcp": 888,
+    "tbt": 75
+   },
+   "navigate": {
+    "toChartMs": 5998.299999999814,
+    "toTableMs": 5526.299999999814,
+    "tbt": 5142,
+    "jsKB": 0,
+    "renders": {
+     "page": 3,
+     "chart": 1,
+     "row": 5000
+    }
+   },
+   "memory": {
+    "heapMB": 33.47417068481445,
+    "domNodes": 95225
+   },
+   "typing": {
+    "settleMs": 154.60000000009313,
+    "worstEventMs": 1808,
+    "tbt": 5008,
+    "renders": {
+     "page": 5,
+     "chart": 5,
+     "row": 16099
+    }
+   },
+   "select": {
+    "medianMs": 72,
+    "count": 5,
+    "rowRendersPerClick": 100
+   },
+   "sort": {
+    "settleMs": 7423.700000000186,
+    "rowRenders": 5000
+   },
+   "deepLink": {
+    "toTableMs": 6288,
+    "jsKB": 224.275390625,
+    "requests": 4,
+    "fcp": 5648,
+    "lcp": 5648,
+    "tbt": 4412
+   }
+  },
+  {
+   "login": {
+    "loadMs": 1000,
+    "jsKB": 224.275390625,
+    "requests": 3,
+    "fcp": 944,
+    "lcp": 944,
+    "tbt": 87
+   },
+   "navigate": {
+    "toChartMs": 6341.300000000279,
+    "toTableMs": 5765.4000000003725,
+    "tbt": 5360,
+    "jsKB": 0,
+    "renders": {
+     "page": 3,
+     "chart": 1,
+     "row": 5000
+    }
+   },
+   "memory": {
+    "heapMB": 33.6373291015625,
+    "domNodes": 95225
+   },
+   "typing": {
+    "settleMs": 181.5,
+    "worstEventMs": 2072,
+    "tbt": 5382,
+    "renders": {
+     "page": 5,
+     "chart": 5,
+     "row": 16099
+    }
+   },
+   "select": {
+    "medianMs": 88,
+    "count": 5,
+    "rowRendersPerClick": 100
+   },
+   "sort": {
+    "settleMs": 8050.700000000186,
+    "rowRenders": 5000
+   },
+   "deepLink": {
+    "toTableMs": 6430,
+    "jsKB": 224.275390625,
+    "requests": 4,
+    "fcp": 5896,
+    "lcp": 5896,
+    "tbt": 4593
    }
   }
  ]
