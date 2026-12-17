@@ -5,7 +5,9 @@ import { createServices } from '@/app/services';
 import { createAppStore } from '@/app/store';
 import '@/app/styles.css';
 
-const { services, flags } = createServices();
+// VITE_MOCK_LATENCY=0 removes the artificial network delay (used by the performance experiments).
+const latency = import.meta.env.VITE_MOCK_LATENCY;
+const { services, flags } = createServices(latency === undefined ? {} : { latencyMs: Number(latency) });
 const store = createAppStore({ services, flags });
 
 createRoot(document.getElementById('root')!).render(

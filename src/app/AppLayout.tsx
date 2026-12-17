@@ -10,6 +10,7 @@ import type { RootState } from './rootReducer';
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/assessments', label: 'Child cases' },
+  { to: '/records', label: 'Registry' },
   { to: '/notifications', label: 'Notifications' },
   { to: '/settings', label: 'Settings' },
 ];

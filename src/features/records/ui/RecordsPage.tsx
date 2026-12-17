@@ -1,0 +1,101 @@
+import { useState } from 'react';
+import { useAppSelector, useLoadOnMount } from '@/shared/hooks';
+import { countRender } from '@/shared/lib';
+import { Card, StatusView } from '@/shared/ui';
+import { fetchRecords, type RecordsState } from '../model/recordsSlice';
+import { selectRecords, selectRecordsError, selectRecordsStatus } from '../model/selectors';
+import { computeStats, filterRecords, percentileRank, sortRecords } from '../model/stats';
+import type { ChildRecord, SortKey, SortState } from '../model/types';
+import { RecordRow } from './RecordRow';
+import { ScoreHistogram } from './ScoreHistogram';
+
+type State = { records: RecordsState };
+
+const COLUMNS: { key: SortKey | null; label: string }[] = [
+  { key: null, label: '' },
+  { key: 'childCode', label: 'Child code' },
+  { key: 'site', label: 'Site' },
+  { key: 'ageMonths', label: 'Age (mo)' },
+  { key: null, label: 'Motor' },
+  { key: null, label: 'Language' },
+  { key: null, label: 'Social' },
+  { key: null, label: 'Cognitive' },
+  { key: 'fusedIndex', label: 'Fused index' },
+  { key: null, label: 'Percentile' },
+  { key: 'risk', label: 'Risk' },
+  { key: 'lastAssessment', label: 'Last assessment' },
+];
+
+export function RecordsPage() {
+  countRender('page');
+  const items = useAppSelector<State, ChildRecord[]>(selectRecords);
+  const status = useAppSelector<State, RecordsState['status']>(selectRecordsStatus);
+  const error = useAppSelector<State, string | null>(selectRecordsError);
+  useLoadOnMount((d) => d(fetchRecords()));
+
+  const [query, setQuery] = useState('');
+  const [risk, setRisk] = useState('all');
+  const [sort, setSort] = useState<SortState>({ key: 'fusedIndex', dir: 'desc' });
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+
+  // Everything below is recomputed on every render, including selection changes.
+  const rows = sortRecords(filterRecords(items, query, risk), sort);
+  const stats = computeStats(rows);
+
+  const toggle = (id: string) => {
+    const next = new Set(selected);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setSelected(next);
+  };
+  const changeSort = (key: SortKey) => setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'desc' }));
+
+  return (
+    <>
+      <h1 className="page-title">Assessment registry</h1>
+      <Card title="Filters">
+        <div className="filters">
+          <input type="search" placeholder="Search child code or site" aria-label="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <select aria-label="Risk" value={risk} onChange={(e) => setRisk(e.target.value)}>
+            <option value="all">All risk levels</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <span className="muted" data-testid="selected-count">{selected.size} selected</span>
+        </div>
+      </Card>
+      <StatusView status={status} error={error} isEmpty={items.length === 0} onRetry={() => undefined}>
+        <div className="grid grid-4">
+          <Card title="Records"><p className="stat-value" data-testid="result-count">{stats.count}</p></Card>
+          <Card title="Mean fused index"><p className="stat-value">{stats.mean.toFixed(1)}</p></Card>
+          <Card title="Median / P90"><p className="stat-value">{stats.median.toFixed(0)} / {stats.p90.toFixed(0)}</p></Card>
+          <Card title="High risk"><p className="stat-value">{(stats.highRiskShare * 100).toFixed(1)}%</p></Card>
+        </div>
+        <Card title="Distribution of the fused index">
+          <ScoreHistogram data={stats.histogram} />
+        </Card>
+        <Card title="Records">
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  {COLUMNS.map((c, i) => (
+                    <th key={i} scope="col">
+                      {c.key ? <button className="th-btn" onClick={() => changeSort(c.key!)}>{c.label}</button> : c.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <RecordRow key={r.id} record={r} selected={selected.has(r.id)} percentile={percentileRank(rows, r.fusedIndex)} onToggle={() => toggle(r.id)} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      </StatusView>
+    </>
+  );
+}

@@ -10,8 +10,10 @@ import {
   type NewAssessment,
 } from '@/features/assessments';
 import type { Analytics, AnalyticsApi } from '@/features/dashboard';
+import type { RecordsApi } from '@/features/records';
 import type { RuntimeFlags } from './flags';
 import { riskFromScores, syntheticScores } from './scoring';
+import { createSeedRecords } from './records';
 import { createSeedAssessments, seedCohorts, seedUsers, type StoredUser } from './seed';
 
 export interface MockBackendOptions {
@@ -20,6 +22,8 @@ export interface MockBackendOptions {
   flags: RuntimeFlags;
   random?: () => number;
   now?: () => number;
+  /** Number of rows in the synthetic assessment registry (performance experiments). */
+  registrySize?: number;
 }
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -29,7 +33,7 @@ const publicUser = ({ password: _password, ...user }: StoredUser) => user;
  * Adapters implementing the ports declared by the features.
  * They simulate a REST backend: latency, validation errors and random 503s.
  */
-export function createMockBackend({ latencyMs = 450, flags, random = Math.random, now = Date.now }: MockBackendOptions) {
+export function createMockBackend({ latencyMs = 450, flags, random = Math.random, now = Date.now, registrySize = 5000 }: MockBackendOptions) {
   const users = structuredClone(seedUsers);
   const cohorts = structuredClone(seedCohorts);
   let assessments: Assessment[] = createSeedAssessments(now());
@@ -139,5 +143,9 @@ export function createMockBackend({ latencyMs = 450, flags, random = Math.random
       }),
   };
 
-  return { authApi, assessmentsApi, analyticsApi };
+  // The registry is generated once and served from memory (see records.ts: synthetic data).
+  const registry = createSeedRecords(registrySize, now());
+  const recordsApi: RecordsApi = { listRecords: () => request(() => registry) };
+
+  return { authApi, assessmentsApi, analyticsApi, recordsApi };
 }

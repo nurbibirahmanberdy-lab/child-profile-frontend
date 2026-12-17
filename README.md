@@ -13,8 +13,10 @@ Requirements: Node.js 20+ (tested on 22) and npm.
 
 ```bash
 npm install
-npm run dev          # http://localhost:5174
+npm run dev          # http://localhost:5173
 ```
+
+Repository: https://github.com/nurbibirahmanberdy-lab/child-profile-frontend
 
 Demo account: `demo@childprofile.dev` / `demo123`
 
