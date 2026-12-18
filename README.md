@@ -10,10 +10,9 @@ All data is synthetic (pseudonymous child codes, no clinical meaning).
 | What it adds | 5 independent feature modules, layered architecture, DI, lint-enforced dependency rules | Registry feature (5,000 records) as a 6th module, then 3 measured optimisation steps |
 | Git tags | `assignment-1` | `baseline`, `opt-1-memoization`, `opt-2-virtualization`, `opt-3-lazy-loading`, `opt-3b-lazy-refined`, `assignment-2` |
 | Report | `docs/Technical_Report.docx` | `docs/Assignment2_Technical_Report.docx` (PDF next to it) |
-| Defense notes | `docs/Defense_Notes.md` | `docs/Defense_Notes_A2.md` |
 
 **How they connect.** Assignment 2 reuses the Assignment 1 architecture: the Registry is just another feature module (`src/features/records`) behind its own port,
-connected only through the composition root (`app/`) and the mock backend, and the same ESLint layer rules apply. The combined defence plan is in `docs/Defense_Combined.md`.
+connected only through the composition root (`app/`) and the mock backend, and the same ESLint layer rules apply.
 
 Repository: https://github.com/nurbibirahmanberdy-lab/child-profile-frontend  |  Demo account: `demo@childprofile.dev` / `demo123`
 
@@ -73,7 +72,7 @@ src/
   infrastructure/mock/   adapters implementing the ports (in-memory backend)
   shared/           ui kit, SVG charts, typed hooks, AsyncStatus, StatusView
   core/             ApiError, StorageService
-docs/               diagram, screenshots, technical report, defense notes
+docs/               diagram, screenshots, technical reports
 ```
 
 Rules (enforced by `eslint.config.js`, see `no-restricted-imports`):
@@ -101,7 +100,6 @@ Cross-feature behaviour (case created or reviewed → notification + dashboard r
 ### Documents
 
 - `docs/Technical_Report.docx`: report (architecture, implementation, state management, evaluation).
-- `docs/Defense_Notes.md`: speaking plan and likely questions.
 
 ---
 
@@ -121,7 +119,7 @@ The history is the experiment: every step is a tagged commit, so each technique 
 | `opt-3b-lazy-refined` | chart chunk requested in parallel with the data, reserved chart space (CLS) |
 
 Results, method, trade-offs: `docs/Assignment2_Technical_Report.pdf`. Raw data: `perf/results/` (JSON, Lighthouse HTML reports).
-Steps for your own React DevTools Profiler recordings: `docs/PROFILER_GUIDE.md`. Defense notes: `docs/Defense_Notes_A2.md`.
+Steps for your own React DevTools Profiler recordings: `docs/PROFILER_GUIDE.md`.
 The registry data is synthetic (seeded generator, pseudonymous codes, no clinical meaning).
 
 ```bash
